@@ -1,0 +1,9 @@
+# SPA-local ignores — 与主项目 .gitignore 无关,独立打包 Vite / React 工程
+node_modules/
+dist/
+.vite/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/

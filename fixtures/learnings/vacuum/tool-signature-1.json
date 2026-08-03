@@ -1,0 +1,36 @@
+{
+  "_comment": "示例工具签名(脱敏),供工程师查阅;实际可用工具由 src/tools/registry.ts 在 runtime 注册。",
+  "siteId": "vacuum",
+  "toolName": "list_history",
+  "toolType": "node",
+  "description": "列某台设备近 N 天历史故障 / 保养记录,按时间倒序",
+  "args": {
+    "type": "object",
+    "required": ["equipment_id"],
+    "properties": {
+      "equipment_id": { "type": "string" },
+      "days": {
+        "type": "integer",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 365,
+        "description": "近 N 天窗口;超出范围按 tool 端校验报错"
+      }
+    }
+  },
+  "returns": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["equipment_id", "occurred_at", "kind", "summary"],
+      "properties": {
+        "equipment_id": { "type": "string" },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "kind": { "type": "string", "enum": ["fault", "maintenance"] },
+        "summary": { "type": "string" },
+        "workorder_id": { "type": "string" }
+      }
+    }
+  },
+  "example": "await site.runTool(\"vacuum\", \"list_history\", { equipment_id: \"<EXAMPLE_VAC_006>\", days: 60 });"
+}

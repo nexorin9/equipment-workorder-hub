@@ -1,0 +1,74 @@
+[
+  {
+    "equipment_id": "<EXAMPLE_CT_001>",
+    "occurred_at": "2026-07-12T08:30:00+08:00",
+    "kind": "fault",
+    "summary": "球管温度告警,临时降功率运行",
+    "workorder_id": "<EXAMPLE_WO_2026_0712_CT>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_CT_001>",
+    "occurred_at": "2026-06-28T14:00:00+08:00",
+    "kind": "maintenance",
+    "summary": "半年保养:球管校准 + 探测器清洁"
+  },
+  {
+    "equipment_id": "<EXAMPLE_CT_001>",
+    "occurred_at": "2026-04-15T10:45:00+08:00",
+    "kind": "fault",
+    "summary": "图像伪影,更换探测器通道板",
+    "workorder_id": "<EXAMPLE_WO_2026_0415_CT>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_MRI_002>",
+    "occurred_at": "2026-07-05T09:15:00+08:00",
+    "kind": "maintenance",
+    "summary": "季度氦压复查,数值稳定"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VENT_003>",
+    "occurred_at": "2026-07-22T22:10:00+08:00",
+    "kind": "fault",
+    "summary": "呼气阀报警,工程师更换膜片",
+    "workorder_id": "<EXAMPLE_WO_2026_0722_VENT>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VENT_003>",
+    "occurred_at": "2026-05-18T16:40:00+08:00",
+    "kind": "maintenance",
+    "summary": "月巡检:滤芯 + 管路气密性"
+  },
+  {
+    "equipment_id": "<EXAMPLE_AC_004>",
+    "occurred_at": "2026-07-30T11:00:00+08:00",
+    "kind": "fault",
+    "summary": "3F 风量偏低,清洗表冷器滤网",
+    "workorder_id": "<EXAMPLE_WO_2026_0730_AC>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_OXY_005>",
+    "occurred_at": "2026-07-26T05:20:00+08:00",
+    "kind": "fault",
+    "summary": "中心供氧压力瞬时波动,监护未触发",
+    "workorder_id": "<EXAMPLE_WO_2026_0726_OXY>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_OXY_005>",
+    "occurred_at": "2026-07-01T08:00:00+08:00",
+    "kind": "maintenance",
+    "summary": "半年安全检查:减压阀 + 报警联动测试"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VAC_006>",
+    "occurred_at": "2026-08-02T20:30:00+08:00",
+    "kind": "fault",
+    "summary": "负压吸引-急诊 报警,检查密封圈",
+    "workorder_id": "<EXAMPLE_WO_2026_0802_VAC>"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VAC_006>",
+    "occurred_at": "2026-06-10T13:00:00+08:00",
+    "kind": "maintenance",
+    "summary": "季度保养:泵头 + 真空表校验"
+  }
+]

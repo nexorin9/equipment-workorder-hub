@@ -1,0 +1,39 @@
+{
+  "_comment": "示例工具签名(脱敏),供工程师查阅;实际可用工具由 src/tools/registry.ts 在 runtime 注册。",
+  "siteId": "ac",
+  "toolName": "check_parts",
+  "toolType": "node",
+  "description": "查询备件库存与安全库存阈值",
+  "args": {
+    "type": "object",
+    "required": ["part_codes"],
+    "properties": {
+      "part_codes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "备件编号列表,例:['<EXAMPLE_PART_AC_COIL_FILTER>','<EXAMPLE_PART_AC_FAN_BELT>']"
+      }
+    }
+  },
+  "returns": {
+    "type": "object",
+    "required": ["checked_at", "items"],
+    "properties": {
+      "checked_at": { "type": "string", "format": "date-time" },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["part_code", "qty_available", "safety_stock"],
+          "properties": {
+            "part_code": { "type": "string" },
+            "qty_available": { "type": "integer", "minimum": 0 },
+            "safety_stock": { "type": "integer", "minimum": 0 },
+            "low_stock": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "example": "await site.runTool(\"ac\", \"check_parts\", { part_codes: [\"<EXAMPLE_PART_AC_COIL_FILTER>\"] });"
+}

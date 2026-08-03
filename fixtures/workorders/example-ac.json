@@ -1,0 +1,10 @@
+{
+  "event_id": "<EXAMPLE_EVENT_AC>",
+  "workorder_id": "<EXAMPLE_WORKORDER_AC>",
+  "equipment_id": "<EXAMPLE_CENTRAL_AC_3F>",
+  "fault_text": "中央空调通用楼层风量偏低（脱敏样例）",
+  "priority": "high",
+  "reporter_dept": "<EXAMPLE_LOGISTICS_DEPT>",
+  "created_at": "1970-01-01T00:01:00.000Z",
+  "source": "phone"
+}

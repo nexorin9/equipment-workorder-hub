@@ -1,0 +1,54 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime data & logs
+data/
+logs/
+tmp/
+temp/
+
+# Build & cache
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.cache/
+.vite/
+.turbo/
+.parcel-cache/
+
+# Test / lint caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.eslintcache
+.tsbuildinfo
+*.tsbuildinfo
+
+# Python compiled artefacts
+*.pyc
+*.pyo
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Round metadata (never enter the project subdir)
+score.json
+discoveries.md
+
+# Local scratch
+*.tmp
+*.temp
+*.bak
+.demo-runner/

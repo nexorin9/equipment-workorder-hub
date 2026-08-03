@@ -1,0 +1,30 @@
+{
+  "_comment": "示例工具签名(脱敏),供工程师查阅;实际可用工具由 src/tools/registry.ts 在 runtime 注册。",
+  "siteId": "ct",
+  "toolName": "read_equipment",
+  "toolType": "node",
+  "description": "读取设备台账(型号 / 位置 / 安全级别 / 上次保养日期)",
+  "args": {
+    "type": "object",
+    "required": ["equipment_id"],
+    "properties": {
+      "equipment_id": {
+        "type": "string",
+        "description": "院内设备 ID,例:<EXAMPLE_CT_001>"
+      }
+    }
+  },
+  "returns": {
+    "type": "object",
+    "required": ["equipment_id", "class", "location", "install_date", "last_maintenance_date", "safety_class"],
+    "properties": {
+      "equipment_id": { "type": "string" },
+      "class": { "type": "string", "enum": ["CT", "MRI", "ventilator", "central_ac", "oxygen_plant", "vacuum"] },
+      "location": { "type": "string" },
+      "install_date": { "type": "string", "format": "date" },
+      "last_maintenance_date": { "type": "string", "format": "date" },
+      "safety_class": { "type": "string", "enum": ["A", "B", "C"] }
+    }
+  },
+  "example": "await site.runTool(\"ct\", \"read_equipment\", { equipment_id: \"<EXAMPLE_CT_001>\" });"
+}

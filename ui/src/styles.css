@@ -1,0 +1,709 @@
+/* WOH SPA 基础样式 — 任务 10 给出最小可读布局,后续 task 可扩展 */
+:root {
+  --woh-bg: #f5f7fb;
+  --woh-surface: #ffffff;
+  --woh-border: #e2e8f0;
+  --woh-text: #0f172a;
+  --woh-muted: #64748b;
+  --woh-primary: #1d4ed8;
+  --woh-primary-soft: #dbeafe;
+  --woh-warn: #d97706;
+  --woh-danger: #dc2626;
+  --woh-ok: #15803d;
+  --woh-radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--woh-bg);
+  color: var(--woh-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.woh-shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.woh-topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--woh-surface);
+  border-bottom: 1px solid var(--woh-border);
+}
+
+.woh-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.woh-brand-mark {
+  background: var(--woh-primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.woh-brand-name {
+  font-weight: 600;
+}
+
+.woh-nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.woh-nav-link {
+  text-decoration: none;
+  color: var(--woh-muted);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.woh-nav-link:hover {
+  background: var(--woh-primary-soft);
+  color: var(--woh-primary);
+}
+
+.woh-nav-link.is-active {
+  background: var(--woh-primary-soft);
+  color: var(--woh-primary);
+  font-weight: 600;
+}
+
+.woh-apikey {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.woh-apikey label {
+  color: var(--woh-muted);
+  font-size: 12px;
+}
+
+.woh-apikey input {
+  width: 180px;
+  padding: 6px 8px;
+  border: 1px solid var(--woh-border);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.woh-apikey button {
+  background: var(--woh-primary);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.woh-apikey-hint {
+  color: var(--woh-ok);
+  font-size: 12px;
+}
+
+.woh-main {
+  padding: 24px;
+  overflow: auto;
+}
+
+.woh-footer {
+  text-align: center;
+  padding: 12px 24px;
+  color: var(--woh-muted);
+  border-top: 1px solid var(--woh-border);
+  background: var(--woh-surface);
+  font-size: 12px;
+}
+
+.woh-page-header {
+  margin-bottom: 16px;
+}
+
+.woh-page-header h1 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+}
+
+.woh-page-desc {
+  margin: 0;
+  color: var(--woh-muted);
+}
+
+.woh-placeholder {
+  background: var(--woh-surface);
+  border: 1px dashed var(--woh-border);
+  border-radius: var(--woh-radius);
+  padding: 24px;
+  color: var(--woh-muted);
+}
+
+.woh-placeholder code {
+  background: var(--woh-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Task 27 — Inbox / Spaces 完整样式 */
+.woh-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.woh-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.woh-btn-primary {
+  background: var(--woh-primary);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.woh-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.woh-alert {
+  border-radius: var(--woh-radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.woh-alert--danger {
+  background: #fef2f2;
+  color: var(--woh-danger);
+  border: 1px solid #fecaca;
+}
+
+.woh-alert button {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.woh-form {
+  background: var(--woh-surface);
+  border: 1px solid var(--woh-border);
+  border-radius: var(--woh-radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.woh-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.woh-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--woh-muted);
+}
+
+.woh-form-wide {
+  grid-column: 1 / -1;
+}
+
+.woh-form input,
+.woh-form select,
+.woh-form textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--woh-border);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--woh-text);
+  background: #fff;
+}
+
+.woh-form-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.woh-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--woh-surface);
+  border: 1px solid var(--woh-border);
+  border-radius: var(--woh-radius);
+  margin-bottom: 12px;
+}
+
+.woh-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--woh-muted);
+}
+
+.woh-toolbar select {
+  padding: 4px 8px;
+  border: 1px solid var(--woh-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.woh-toolbar-count {
+  margin-left: auto;
+  color: var(--woh-muted);
+  font-size: 12px;
+}
+
+.woh-empty {
+  background: var(--woh-surface);
+  border: 1px dashed var(--woh-border);
+  border-radius: var(--woh-radius);
+  padding: 32px;
+  text-align: center;
+  color: var(--woh-muted);
+}
+
+.woh-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--woh-surface);
+  border: 1px solid var(--woh-border);
+  border-radius: var(--woh-radius);
+  overflow: hidden;
+}
+
+.woh-table th,
+.woh-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--woh-border);
+  font-size: 13px;
+}
+
+.woh-table thead th {
+  background: var(--woh-bg);
+  color: var(--woh-muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.woh-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.woh-cell-trunc {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.woh-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.woh-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.woh-badge--primary {
+  background: var(--woh-primary-soft);
+  color: var(--woh-primary);
+  border-color: var(--woh-primary-soft);
+}
+
+.woh-badge--danger {
+  background: #fee2e2;
+  color: var(--woh-danger);
+  border-color: #fecaca;
+}
+
+.woh-badge--warn {
+  background: #fef3c7;
+  color: var(--woh-warn);
+  border-color: #fde68a;
+}
+
+.woh-badge--ok {
+  background: #dcfce7;
+  color: var(--woh-ok);
+  border-color: #bbf7d0;
+}
+
+.woh-badge--accent {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+
+.woh-badge--neutral {
+  background: #e2e8f0;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.woh-badge--muted {
+  background: #f1f5f9;
+  color: var(--woh-muted);
+  border-color: var(--woh-border);
+}
+
+.woh-space-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.woh-space-card {
+  background: var(--woh-surface);
+  border: 1px solid var(--woh-border);
+  border-radius: var(--woh-radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.woh-space-card[data-state='blocked'] {
+  border-color: var(--woh-danger);
+}
+
+.woh-space-card[data-state='awaiting_human'] {
+  border-color: var(--woh-warn);
+}
+
+.woh-space-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.woh-space-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.woh-space-card-title a {
+  color: var(--woh-text);
+  text-decoration: none;
+}
+
+.woh-space-card-title a:hover {
+  color: var(--woh-primary);
+  text-decoration: underline;
+}
+
+.woh-space-card-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.woh-space-card-meta dt {
+  color: var(--woh-muted);
+  margin: 0;
+}
+
+.woh-space-card-meta dd {
+  margin: 0;
+  color: var(--woh-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.woh-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.woh-dot--ok {
+  background: var(--woh-ok);
+}
+
+.woh-dot--muted {
+  background: #cbd5e1;
+}
+
+/* Task 28 — 空间详情 / 经验库 */
+.woh-alert--info {
+  background: #eff6ff;
+  color: var(--woh-primary);
+  border: 1px solid #bfdbfe;
+}
+
+.woh-back-link {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--woh-primary);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.woh-back-link:hover {
+  text-decoration: underline;
+}
+
+.woh-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(300px, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.woh-panel {
+  background: var(--woh-surface);
+  border: 1px solid var(--woh-border);
+  border-radius: var(--woh-radius);
+  padding: 16px;
+}
+
+.woh-panel--full {
+  margin-top: 16px;
+}
+
+.woh-panel h2,
+.woh-form h2,
+.woh-confirmation h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.woh-panel > label,
+.woh-confirmation-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--woh-muted);
+  font-size: 12px;
+}
+
+.woh-panel input,
+.woh-confirmation input,
+.woh-confirmation textarea,
+.woh-toolbar input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--woh-border);
+  border-radius: 6px;
+  color: var(--woh-text);
+  background: #fff;
+  font: inherit;
+}
+
+.woh-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.woh-action-grid button,
+.woh-table button,
+.woh-panel > button {
+  padding: 8px 12px;
+  border: 1px solid var(--woh-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--woh-text);
+  cursor: pointer;
+}
+
+.woh-action-grid button:disabled,
+.woh-table button:disabled,
+.woh-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.woh-btn-danger {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: #fff;
+  background: var(--woh-danger);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.woh-confirmation {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(320px, 1fr);
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #fca5a5;
+  border-left: 5px solid var(--woh-danger);
+  border-radius: var(--woh-radius);
+  background: #fff7ed;
+}
+
+.woh-confirmation h2 {
+  margin-top: 8px;
+}
+
+.woh-confirmation p {
+  margin: 0;
+  color: var(--woh-muted);
+}
+
+.woh-confirmation-form {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 8px;
+  align-items: end;
+}
+
+.woh-confirmation-form label:first-child {
+  grid-column: 1 / -1;
+}
+
+.woh-step-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.woh-step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.woh-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 34px;
+  bottom: 0;
+  width: 2px;
+  background: var(--woh-border);
+}
+
+.woh-step-index {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--woh-primary-soft);
+  color: var(--woh-primary);
+  font-weight: 700;
+  z-index: 1;
+}
+
+.woh-step-body {
+  border: 1px solid var(--woh-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.woh-step-body p {
+  margin: 6px 0;
+}
+
+.woh-step-header,
+.woh-step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.woh-step-header time,
+.woh-step-meta {
+  color: var(--woh-muted);
+  font-size: 12px;
+}
+
+.woh-step-meta {
+  justify-content: flex-start;
+}
+
+.woh-empty--compact {
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.woh-text-danger {
+  color: var(--woh-danger);
+}
+
+.woh-text-warn {
+  color: var(--woh-warn);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .woh-detail-grid,
+  .woh-confirmation {
+    grid-template-columns: 1fr;
+  }
+
+  .woh-confirmation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .woh-confirmation-form label:first-child {
+    grid-column: auto;
+  }
+}

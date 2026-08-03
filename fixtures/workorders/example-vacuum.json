@@ -1,0 +1,10 @@
+{
+  "event_id": "<EXAMPLE_EVENT_VACUUM>",
+  "workorder_id": "<EXAMPLE_WORKORDER_VACUUM>",
+  "equipment_id": "<EXAMPLE_VACUUM_ED>",
+  "fault_text": "负压吸引设备报警（脱敏样例）",
+  "priority": "normal",
+  "reporter_dept": "<EXAMPLE_EMERGENCY_DEPT>",
+  "created_at": "1970-01-01T00:02:00.000Z",
+  "source": "patrol"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ct",
+  "name": "CT(计算机断层扫描)设备类别",
+  "equipment_class": [
+    "ct",
+    "CT"
+  ],
+  "notes": [
+    "note-1.md"
+  ],
+  "version": 1,
+  "approved_by": "<EXAMPLE_FOREMAN>",
+  "nodeTools": {
+    "read_equipment": {
+      "description": "读取设备台账(型号 / 位置 / 安全级别 / 上次保养日期)",
+      "args": {
+        "equipment_id": "string"
+      },
+      "returns": "EquipmentRecord"
+    },
+    "list_history": {
+      "description": "列某台设备近 N 天历史故障 / 保养记录",
+      "args": {
+        "equipment_id": "string",
+        "days": "number"
+      },
+      "returns": "HistoryRecord[]"
+    },
+    "check_parts": {
+      "description": "查询备件库存与安全库存阈值",
+      "args": {
+        "part_codes": "string[]"
+      },
+      "returns": "PartsCheckResult"
+    }
+  },
+  "cliTools": {
+    "load_sop": {
+      "description": "加载本类别 SOP(经验库)",
+      "args": {
+        "equipment_class": "string"
+      },
+      "returns": "LearnedContext"
+    }
+  },
+  "httpTools": {
+    "request_confirmation": {
+      "description": "A 类工单请求班组长接管确认",
+      "args": {
+        "workorder_id": "string",
+        "reason": "string"
+      },
+      "returns": "ConfirmationReceipt"
+    }
+  },
+  "source_sha256": "1e60d8e3946ad8f7fde3b8b88c5578fdd4ce6ca03c52f4dfecf3d50d443a157b"
+}

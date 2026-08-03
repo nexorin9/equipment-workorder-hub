@@ -1,0 +1,44 @@
+services:
+  woh:
+    # 直接从当前目录 Dockerfile 构建
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: woh:0.1.0
+    container_name: woh-server
+    restart: unless-stopped
+    # 仅暴露内网端口:后台服务不上 Internet
+    ports:
+      - "8080:8080"
+    # 运行时数据落卷:开发期挂在源码路径,生产期可挂 NFS / 备份卷
+    volumes:
+      - ./data:/app/data
+      # fixture 是静态脱敏样例,容器内已复制;若希望本地更新生效:
+      # - ./fixtures:/app/fixtures:ro
+    # 注入环境变量;.env 位于当前目录,内含 WOH_API_KEY 等
+    env_file:
+      - .env
+    # 健康检查 + 容器内二级探针
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    # 资源限制(单容器 0.5 vCPU / 512MB 即可)
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.1"
+          memory: 128M
+    # 网络模式:bridge 即可,不依赖外部网络
+    networks:
+      - woh-net
+
+networks:
+  woh-net:
+    driver: bridge
+    name: woh-net

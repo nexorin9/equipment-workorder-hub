@@ -1,0 +1,40 @@
+{
+  "name": "equipment-workorder-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "后勤工单中枢(WOH,Work Order Hub)——医院设备维保工单的多工作空间持续编排、经验沉淀与可回放闭环证据。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/api/server.ts",
+    "build": "tsc",
+    "test": "node --test --import tsx 'tests/**/*.test.ts' 'tests/golden/test_*.ts' 'tests/e2e/test_*.ts'",
+    "start": "node dist/api/server.js",
+    "demo": "bash scripts/demo.sh",
+    "smoke": "bash scripts/final-smoke.sh"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.0",
+    "@fastify/sse": "^0.6.0",
+    "@fastify/swagger": "^8.15.0",
+    "@fastify/swagger-ui": "^4.2.0",
+    "@iarna/toml": "^2.2.5",
+    "better-sqlite3": "^12.11.1",
+    "commander": "^12.1.0",
+    "fastify": "^4.28.1",
+    "pino": "^9.4.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.7.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  }
+}

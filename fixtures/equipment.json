@@ -1,0 +1,56 @@
+[
+  {
+    "equipment_id": "<EXAMPLE_CT_001>",
+    "class": "CT",
+    "location": "<EXAMPLE_影像科_CT室>",
+    "install_date": "2019-08-15",
+    "last_maintenance_date": "2026-07-10",
+    "safety_class": "A",
+    "notes": "球管累计曝光 <EXAMPLE_TUBE_HOURS> 小时;按 A 类设备月巡检。"
+  },
+  {
+    "equipment_id": "<EXAMPLE_MRI_002>",
+    "class": "MRI",
+    "location": "<EXAMPLE_影像科_MRI室>",
+    "install_date": "2020-03-22",
+    "last_maintenance_date": "2026-06-28",
+    "safety_class": "A",
+    "notes": "氦压稳定;线圈冷头定期清洁。"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VENT_003>",
+    "class": "ventilator",
+    "location": "<EXAMPLE_ICU_床位区>",
+    "install_date": "2022-11-04",
+    "last_maintenance_date": "2026-07-20",
+    "safety_class": "A",
+    "notes": "B 类巡检+月滤芯更换;遇故障进入 A 类人工接管链。"
+  },
+  {
+    "equipment_id": "<EXAMPLE_AC_004>",
+    "class": "central_ac",
+    "location": "<EXAMPLE_3F_手术区>",
+    "install_date": "2018-05-30",
+    "last_maintenance_date": "2026-05-15",
+    "safety_class": "B",
+    "notes": "3F 风量偏低;非 A 类,可直接由工单空间编排至完成。"
+  },
+  {
+    "equipment_id": "<EXAMPLE_OXY_005>",
+    "class": "oxygen_plant",
+    "location": "<EXAMPLE_中心供氧站>",
+    "install_date": "2017-01-12",
+    "last_maintenance_date": "2026-07-01",
+    "safety_class": "A",
+    "notes": "中心供氧压力 <EXAMPLE_OXY_PRESSURE> kPa;涉及临床安全,A 类。"
+  },
+  {
+    "equipment_id": "<EXAMPLE_VAC_006>",
+    "class": "vacuum",
+    "location": "<EXAMPLE_急诊_负压吸引>",
+    "install_date": "2021-09-18",
+    "last_maintenance_date": "2026-07-25",
+    "safety_class": "B",
+    "notes": "负压值 <EXAMPLE_VAC_PRESSURE>;报警后人工复核。"
+  }
+]

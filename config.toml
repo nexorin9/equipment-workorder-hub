@@ -1,0 +1,26 @@
+# 后勤工单中枢 — 运行时配置
+# 通过 .env 提供敏感值;非敏感默认值放在这里。
+
+[server]
+port = 8080
+host = "0.0.0.0"
+
+[space]
+max_spaces = 64
+ttl_ms = 7200000       # 2 小时无活动则自动回收
+
+[tools]
+equipment_mock = true
+parts_mock = true
+
+[audit]
+json_pretty = true      # 导出审计包是否格式化 JSON
+
+[inbox]
+# File Drop 监听目录在 .env 的 WOH_INBOX_DIR;这里只放扫描间隔与并发
+poll_interval_ms = 500
+max_event_size_kb = 256
+
+[outbox]
+# 默认 file 模式;若改为 http 模式需在 src/adapters/outbox.ts 补 endpoint
+mode = "file"
